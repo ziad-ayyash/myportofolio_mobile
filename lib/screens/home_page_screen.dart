@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/widgets/item_card.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
@@ -20,6 +21,12 @@ class MyHomePage extends StatelessWidget {
       Icons.folder,
       color: Colors.blueAccent,
       navTarget: (ctx) => ProjectListScreen(),
+    ),
+    ItemHomepage(
+      "Lihat Pengalaman",
+      Icons.folder,
+      color: Colors.blueAccent,
+      navTarget: (ctx) => ExperienceListScreen(),
     ),
     ItemHomepage(
       "Tambah Proyek",

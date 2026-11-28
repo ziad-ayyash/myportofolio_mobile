@@ -1,19 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:myportofolio_mobile/models/project.dart';
 
 class ProjectDetailScreen extends StatelessWidget {
   const ProjectDetailScreen({super.key, required this.project});
 
   final Project project;
-
-  Future<void> _copyLink(BuildContext context, String link) async {
-    await Clipboard.setData(ClipboardData(text: link));
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Link copied to clipboard.')));
-  }
 
   Widget _buildThumbnail(BuildContext context) {
     final url = project.thumbnail;
@@ -27,7 +18,7 @@ class ProjectDetailScreen extends StatelessWidget {
 
     return AspectRatio(
       aspectRatio: 16 / 9,
-      child: (url == null || url.isEmpty)
+      child: (url.isEmpty)
           ? placeholder(Icons.folder_open)
           : Image.network(
               url,
@@ -36,7 +27,7 @@ class ProjectDetailScreen extends StatelessWidget {
               loadingBuilder: (context, child, progress) => progress == null
                   ? child
                   : const Center(child: CircularProgressIndicator()),
-              errorBuilder: (_, __, ___) => placeholder(Icons.broken_image),
+              errorBuilder: (_, _, _) => placeholder(Icons.broken_image),
             ),
     );
   }

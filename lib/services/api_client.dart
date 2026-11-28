@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
+import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/models/project.dart';
+
 /// Exception thrown when an API request returns a non-2xx status code.
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
@@ -37,13 +39,25 @@ class ApiClient {
         .toList();
   }
 
+  Future<List<Experience>> getExperience() async {
+    final response = await _client.get(
+      _uri('/api/v1/experience/'),
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+
+    final decoded = jsonDecode(response.body) as List<dynamic>;
+    return decoded
+        .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
   Future<Project> createProject(
     Project project, {
     required String token,
   }) async {
-    const url = "$apiBaseUrl/api/v1/projects/";
     final response = await _client.post(
-      Uri.parse(url),
+      _uri('/api/v1/projects/'),
       headers: <String, String>{
         'Accept': 'application/json',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -57,15 +71,37 @@ class ApiClient {
     return Project.fromJson(jsonDecode(response.body));
   }
 
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/experience/'),
+      headers: <String, String>{
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(experience.toJson()),
+    );
+
+    _ensureSuccess(response);
+
+    return Experience.fromJson(jsonDecode(response.body));
+  }
+
   Future<String> obtainToken(String username, String password) async {
     const url = "$apiBaseUrl/api/v1/auth/token/";
     final response = await _client.post(
       Uri.parse(url),
       headers: const <String, String>{
         'Accept': 'application/json',
-        'Content-Type': 'application/json; charset=UTF-8'
-        },
-      body: jsonEncode(<String, String>{'username': username, 'password': password}),
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, String>{
+        'username': username,
+        'password': password,
+      }),
     );
 
     _ensureSuccess(response);
