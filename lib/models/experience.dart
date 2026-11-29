@@ -11,7 +11,7 @@ class Experience {
     required this.description,
     required this.category,
     required this.thumbnail,
-    this.endedAt
+    this.endedAt,
   });
 
   factory Experience.fromJson(Map<String, dynamic> json) =>

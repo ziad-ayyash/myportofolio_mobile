@@ -13,11 +13,11 @@ class Project {
     required this.thumbnail,
     required this.link,
     required this.maintenanceStatus,
-    required this.developmentStatus
+    required this.developmentStatus,
   });
 
-  factory Project.fromJson(Map<String, dynamic> json) => _$ProjectFromJson(json);
-    
+  factory Project.fromJson(Map<String, dynamic> json) =>
+      _$ProjectFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;

@@ -97,7 +97,6 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
       if (!mounted) return false;
     } on ApiException catch (error) {
-
       // Handle kode status 401
       if (error.statusCode == 401 && mounted) {
         await context.read<AuthState>().logout();

@@ -73,7 +73,6 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
 
       if (!mounted) return false;
     } on ApiException catch (error) {
-
       // Handle kode status 401
       if (error.statusCode == 401 && mounted) {
         await context.read<AuthState>().logout();
@@ -93,7 +92,11 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text("Gagal menambah Proyek: ${error.formattedMessage()} (${error.statusCode})")),
+          SnackBar(
+            content: Text(
+              "Gagal menambah Proyek: ${error.formattedMessage()} (${error.statusCode})",
+            ),
+          ),
         );
       return false;
     } finally {

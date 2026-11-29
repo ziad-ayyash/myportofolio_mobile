@@ -33,14 +33,14 @@ class MyHomePage extends StatelessWidget {
       Icons.add_circle,
       color: Colors.deepPurple,
       navTarget: (ctx) => ProjectFormPage(),
-      loginRequired: true
+      loginRequired: true,
     ),
     ItemHomepage(
       "Tambah Pengalaman",
       Icons.add_circle,
       color: Colors.green,
       navTarget: (ctx) => ExperienceFormPage(),
-      loginRequired: true
+      loginRequired: true,
     ),
     ItemHomepage(
       "Logout",
@@ -173,6 +173,12 @@ class ItemHomepage {
   final void Function(BuildContext)? action;
   final bool loginRequired;
 
-  ItemHomepage(this.name, this.icon, 
-  {this.color, this.navTarget, this.action, this.loginRequired=false});
+  ItemHomepage(
+    this.name,
+    this.icon, {
+    this.color,
+    this.navTarget,
+    this.action,
+    this.loginRequired = false,
+  });
 }

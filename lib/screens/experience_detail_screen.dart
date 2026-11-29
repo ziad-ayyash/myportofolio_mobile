@@ -83,22 +83,28 @@ class ExperienceDetailScreen extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       if (experience.endedAt != null)
-                      Chip(
-                        avatar: const Icon(Icons.done_rounded, size: 18),
-                        label: Text('Selesai'),
-                      )
+                        Chip(
+                          avatar: const Icon(Icons.done_rounded, size: 18),
+                          label: Text('Selesai'),
+                        )
                       else
-                      Chip(
-                        avatar: const Icon(Icons.currency_exchange_outlined, size: 18),
-                        label: Text('Ongoing'),
-                      )
+                        Chip(
+                          avatar: const Icon(
+                            Icons.currency_exchange_outlined,
+                            size: 18,
+                          ),
+                          label: Text('Ongoing'),
+                        ),
                     ],
                   ),
                   const SizedBox(height: 24),
 
                   // Description
                   _sectionLabel(context, 'Description'),
-                  Text(experience.description, style: theme.textTheme.bodyLarge),
+                  Text(
+                    experience.description,
+                    style: theme.textTheme.bodyLarge,
+                  ),
                   const SizedBox(height: 24),
 
                   // ID

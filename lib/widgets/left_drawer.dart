@@ -113,10 +113,12 @@ class LeftDrawer extends StatelessWidget {
                 if (loggedIn && context.mounted) {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ExperienceFormPage()),
+                    MaterialPageRoute(
+                      builder: (context) => ExperienceFormPage(),
+                    ),
                   );
                 }
-              }
+              },
             ),
           ],
         ],

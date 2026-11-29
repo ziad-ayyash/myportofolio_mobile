@@ -115,30 +115,31 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => ExperienceDetailScreen(experience: experience),
+                          builder: (_) =>
+                              ExperienceDetailScreen(experience: experience),
                         ),
                       );
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (experience.thumbnail.trim().isNotEmpty) 
-                        AspectRatio(
-                          aspectRatio: 16 / 9,
-                          child: Image.network(
-                                  experience.thumbnail,
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                  loadingBuilder: (context, child, progress) =>
-                                      progress == null
-                                      ? child
-                                      : const Center(
-                                          child: CircularProgressIndicator(),
-                                        ),
-                                  errorBuilder: (_, _, _) =>
-                                      placeholder(Icons.broken_image),
-                                ),
-                        ),
+                        if (experience.thumbnail.trim().isNotEmpty)
+                          AspectRatio(
+                            aspectRatio: 16 / 9,
+                            child: Image.network(
+                              experience.thumbnail,
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              loadingBuilder: (context, child, progress) =>
+                                  progress == null
+                                  ? child
+                                  : const Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                              errorBuilder: (_, _, _) =>
+                                  placeholder(Icons.broken_image),
+                            ),
+                          ),
                         Padding(
                           padding: const EdgeInsets.all(16),
                           child: Column(
@@ -178,15 +179,15 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                                 spacing: 6,
                                 children: [
                                   if (experience.endedAt != null)
-                                  Chip(
-                                    label: Text("Selesai"),
-                                    visualDensity: VisualDensity.compact,
-                                  )
+                                    Chip(
+                                      label: Text("Selesai"),
+                                      visualDensity: VisualDensity.compact,
+                                    )
                                   else
-                                  Chip(
-                                    label: Text("Sedang berlangsung"),
-                                    visualDensity: VisualDensity.compact,
-                                  )
+                                    Chip(
+                                      label: Text("Sedang berlangsung"),
+                                      visualDensity: VisualDensity.compact,
+                                    ),
                                 ],
                               ),
                             ],
