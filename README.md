@@ -6,40 +6,294 @@ Kelas : PBP C
 
 ---
 
-## Tugas 8
+## Tugas 9
 
-1. Tampilan pengguna bergantung pada _route_  teratas di dalam _stack route_ yang dikelola oleh `Navigator`. Perbedaan antara metode `push()`, `pop()`, dan `pushReplacement()` terlihat pada tabel berikut.
-   | _Method_ | Operasi |
-   | -------- | ------- |
-   | Navigator.push() | **Menambahkan** suatu route ke atas stack route, yang menyebabkan _route_ tersebut ditampilkan ke pengguna. |
-   | Navigator.pop() | **Menghapus** route teratas pada stack route (route yang sedang ditampilkan kepada pengguna), sehingga tampilan berpindah dari route yang sedang ditampilkan kepada pengguna ke route yang berada di bawahnya pada stack route. |
-   | Navigator.pushReplacement() | **Menggantikan** route teratas pada stack route dengan route baru yang diberikan. |
+1. `@JsonSerializable(fieldRename: FieldRename.snake)` digunakan untuk konversi penamaan `field` pada model dari konvensi _camelCase_ menjadi _snake_case_. Anotasi `@JsonKey(includeToJson: false)` pada _field_ milik model menandakan bahwa _field_ tersebut tidak diikutsertakan dalam serialisasi json.
 
-   Pada Kartu aksi, _routing_ ke formulir dilakukan dengan `Navigator.push()`. Kita ingin menambahkan _route_ ke atas _stack route_, bukan menggantinya. Hal ini supaya dapat dilakukan aksi _back_/_return_ menggunakan `Navigator.pop()`.
+   Seiring membesarnya skala proyek, secara manual mengirim objek Map<String, dynamic> mentah akan semakin sulit untuk dikelola dan akan semakin rentan terhadap error. Dengan pendekatan ini, _Exception_ serialisasi JSON pada saat runtime akan terminimalisir. Misal pada tugas ini, akan mencegah kesalahan penggunaan format waktu pada _field_ `ended_at`.
 
-   Pada _left drawer_, opsi _Home_ membawa pengguna kembali ke halaman utama menggunakan `Navigator.pushReplacement()`.
+2. `Future` yang diteruskan ke `FutureBuilder` harus diinisialisasi di dalam `initState()` agar Flutter tidak mengirim ulang permintaan HTTP setiap kali widget dibangun ulang.
 
-2. Scaffold menyediakan struktur visual dasar halaman, seperti `AppBar` dan `Drawer`. Menggunakan `Scaffold`, aplikasi akan secara konsisten memiliki `AppBar` yang disertai _drawer_ pada bagian atas halaman untuk menampilkan judul halaman dan keperluan navigasi. Setiap halaman tinggal mengkonfigurasi `Scaffold` untuk menerima objek _widget drawer_ pada _field `drawer`_, dan mengatur warna dan teks `AppBar` pada _field `appbar`_.
+   Dibandingkan mengembalikan null, `ApiClient` sebaiknya melempar `ApiException` agar aplikasi kita dapat menyesuaikan diri berdasarkan informasi _Exception_. Misal, menampilkan pesan _error_/gagal kepada pengguna.
 
-   `ColorScheme` yang telah dikonfigurasi di `main.dart` dapat digunakan oleh halaman - halaman aplikasi. Contohnya pada `AppBar` _Home Page_ yang menggunakan `Theme.of(context).colorScheme.primary` serta kartu aksi yang secara _default_ menggunakan `Theme.of(context).colorScheme.secondary`.
+3. Karena tidak menggunakan _Session_, aplikasi _mobile_ seperti `_myportofolio_mobile_` umumnya melakukan autentikasi menggunakan autentikasi token yang bersifat stateless melalui header `HTTP Authorization: Token <key>`. `SessionAuthentication` tetap diaktifkan pada _backend_ Django karena pengguna _web app_ masih dapat diautentikasi melalui _Session Cookie_.
 
-3. Tata letak untuk formulir tersebut dipilih untuk meningkatkan keterbacaan bagi pengguna. _Field_ formulir ditata memanjang kebawah sesuai alur manusia membaca, yaitu dari atas ke bawah.
+4. Job `build` menginstall _dependency_ (`dart pub get`) memeriksa pemformatan (`dart format`), menjalankan static analysis (`flutter analyze`), mengeksekusi pengujian beserta cakupan (coverage), mengecek _min_coverage_, dan menjalankan `build_runner` apabila berhasil. Job `build_runner` mengompilasi APK Android release, dan mengunggah `app-release.apk` sebagai artefak yang dapat diunduh pada ringkasan eksekusi _GitHub Actions_.
 
-   Halaman dibuat dapat digulir ke bawah menggunakan widget `SingleChildScrollView` supaya halaman dapat memuat semua _field_ formulir dengan ukuran yang mudah dibaca, bahkan saat ukuran layar sempit. Antar _field_ diberi jarak menggunakan widget `Padding` supaya _field_ formulir tertata rapi dan tidak saling tumpang tindih.
+   Berkas `*.g.dart` di-_generate_ oleh kode dan bukan suatu berkas yang dikembangkan secara manual. Sehingga lebih baik tidak ikut di-_commit_ untuk menghindari konflik. Walaupun begitu, CI tetap membutuhkannya karena termasuk rangkaian dari analisis dan pembangunan aplikasi. 
 
-4. Pada formulir, `GlobalKey<FormState>` digunakan untuk mengidentifikasi _widget_ formulir dan mengambil `FormState`nya. Saat menekan tombol '_Save_', `FormState` tersebut akan memanggil `validate()`; _method_ milik `FormState` yang akan memvalidasi tiap `FormField` pada formulir sesuai dengan `validator` masing - masing `Formfield`. `validator` sendiri merupakan sebuah atribut `Function` pada `FormField` yang mengembalikan `String` pesan yang ditentukan apabila gagal memenuhi syarat yang ditentukan, atau mengembalikan `null` jika isi `FormField` dianggap valid.
+---
 
 ## AI USAGE
-Tugas ini dikerjakan tanpa menggunakan AI, dengan referensi sebagai berikut.
 
-- [**Tutorial 09**](https://pbp.cs.ui.ac.id/tutorial/tutorial-9.html) | 
-  Referensi utama untuk implementasi formulir, dan referensi tambahan untuk menjawab pertanyaan reflektif.
+### Transparansi & Penggunaan
+Pada Tutorial 10, Karena keterbatasan waktu, proses _set up_ yang panjang, dan volume materi baru, saya akhirnya memutuskan untuk memanfaatkan **Kecerdasan Artifisial (Claude Sonnet 5 - Free Plan)**.
 
-- [**Dokumentasi Flutter API**](https://api.flutter.dev/) |
-   Referensi untuk [implementasi _field_ waktu](https://api.flutter.dev/flutter/material/showDatePicker.html) pada formulir menggunakan `showDatePicker()`, serta referensi tambahan untuk menjawab pertanyaan reflektif [perihal `GlobalKey`](https://api.flutter.dev/flutter/widgets/GlobalKey-class.html).
+Pada Tutorial 10, AI digunakan untuk **membantu mendesain Kartu Proyek serta Halaman Detail Proyek**. Sebagian kode tersebut kemudian diadaptasi secara manual untuk tugas ini. Secara lebih spesifik, AI digunakan pada bagian - bagian berikut.
 
-- [**StackOverflow**](https://stackoverflow.com/questions/52975739/dart-flutter-validating-a-string-for-url) |
-   Referensi untuk cara memvalidasi URL.
+#### - ```project_list_screen.dart```:
+```dart
+...
+return RefreshIndicator(
+  onRefresh: _reload,
+  child: ListView.builder(
+    physics: const AlwaysScrollableScrollPhysics(),
+    padding: const EdgeInsets.all(12),
+    itemCount: projects.length,
+    itemBuilder: (context, index) {
+      final project = projects[index];
+      return Card(
+        clipBehavior: Clip.antiAlias,
+        margin: const EdgeInsets.only(bottom: 12),
+        child: InkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ProjectDetailScreen(project: project),
+              ),
+            );
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: project.thumbnail.trim().isNotEmpty
+                    ? placeholder(Icons.folder_open)
+                    : Image.network(
+                        project.thumbnail,
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        loadingBuilder: (context, child, progress) =>
+                            progress == null
+                                ? child
+                                : const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                        errorBuilder: (_, _, _) =>
+                            placeholder(Icons.broken_image),
+                      ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            project.title,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      project.type,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      project.description,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 6,
+                      children: [
+                        Chip(
+                          label: Text(project.developmentStatus),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        Chip(
+                          label: Text(project.maintenanceStatus),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  ),
+);
+...
+```
+
+#### - ```project_detail_screen.dart```
+```dart
+import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/models/project.dart';
+
+class ProjectDetailScreen extends StatelessWidget {
+  const ProjectDetailScreen({super.key, required this.project});
+
+  final Project project;
+
+  Widget _buildThumbnail(BuildContext context) {
+    final url = project.thumbnail;
+    final colors = Theme.of(context).colorScheme;
+
+    Widget placeholder(IconData icon) => Container(
+      color: colors.surfaceContainerHighest,
+      alignment: Alignment.center,
+      child: Icon(icon, size: 64, color: colors.onSurfaceVariant),
+    );
+
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: (url.isEmpty)
+          ? placeholder(Icons.folder_open)
+          : Image.network(
+              url,
+              fit: BoxFit.cover,
+              width: double.infinity,
+              loadingBuilder: (context, child, progress) => progress == null
+                  ? child
+                  : const Center(child: CircularProgressIndicator()),
+              errorBuilder: (_, _, _) => placeholder(Icons.broken_image),
+            ),
+    );
+  }
+
+  Widget _sectionLabel(BuildContext context, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text(
+        text.toUpperCase(),
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+          letterSpacing: 1,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final link = project.link;
+    final hasLink = link.trim().isNotEmpty;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(project.title)),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildThumbnail(context),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    project.title,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    project.type,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Status chips
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      Chip(
+                        avatar: const Icon(Icons.code, size: 18),
+                        label: Text('Dev: ${project.developmentStatus}'),
+                      ),
+                      Chip(
+                        avatar: const Icon(Icons.build_outlined, size: 18),
+                        label: Text(
+                          'Maintenance: ${project.maintenanceStatus}',
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Description
+                  _sectionLabel(context, 'Description'),
+                  Text(project.description, style: theme.textTheme.bodyLarge),
+                  const SizedBox(height: 24),
+
+                  // Link
+                  _sectionLabel(context, 'Link'),
+                  SelectableText(
+                    hasLink ? link : 'No link available.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: hasLink
+                          ? theme.colorScheme.onSurface
+                          : theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+
+                  // ID
+                  if (project.id != null) ...[
+                    const SizedBox(height: 24),
+                    Text(
+                      'Project ID: ${project.id}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Strategi Prompting
+Pada tugas ini, karena AI membantu mendesain tampilan halaman, _prompt_ diberikan bersama konteks berupa potongan kode yang telah diketik manual disertai dengan komentar - komentar _TODO_ supaya AI hanya memodifikasi letak di mana desain diperlukan saja tanpa mengubah logika program. Arahan tambahan diberikan apabila desain belum sesuai dengan yang diinginkan.
+
+### Keterbatasan & Perbaikan Manual
+Pada tugas ini, AI belum menerapkan _best practice_ sesuai standar milik `flutter analyze`. Contohnya,
+`project_list_screen.dart (line 141)`
+```dart
+...
+errorBuilder: (_, __, ___) => placeholder(Icons.broken_image)
+...
+```
+Penggunaan '_' berulang tidak direkomendasi oleh `flutter analyze`. Sehingga, diperbaiki secara manual menjadi.
+```dart
+...
+errorBuilder: (_, _, _) => placeholder(Icons.broken_image)
+...
+```
+perbaikan ini diterima oleh `flutter analyze`.
+Sesi selengkapnya dapat dilihat pada tautan [berikut.](https://claude.ai/share/ff932848-df9b-4727-a5eb-59b5a97a8ae4)
 
 ## PREVIOUS ASSIGNMENTS
 - [Tugas #1](./pertanyaan%20reflektif/tugas01.md)
@@ -49,3 +303,4 @@ Tugas ini dikerjakan tanpa menggunakan AI, dengan referensi sebagai berikut.
 - [Tugas #5](./pertanyaan%20reflektif/tugas05.md)
 - [Tugas #6](./pertanyaan%20reflektif/tugas06.md)
 - [Tugas #7](./pertanyaan%20reflektif/tugas07.md)
+- [Tugas #8](./pertanyaan%20reflektif/tugas08.md)
