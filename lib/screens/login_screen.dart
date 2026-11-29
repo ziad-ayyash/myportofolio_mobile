@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:provider/provider.dart';
@@ -40,10 +40,11 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(content: Text('Login failed (Status: ${e.statusCode})')),
       );
     } finally {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _isSubmitting = false;
         });
+      }
     }
   }
 
