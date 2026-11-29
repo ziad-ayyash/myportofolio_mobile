@@ -73,10 +73,27 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
 
       if (!mounted) return false;
     } on ApiException catch (error) {
+
+      // Handle kode status 401
+      if (error.statusCode == 401 && mounted) {
+        await context.read<AuthState>().logout();
+
+        if (!mounted) return false;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sesi berakhir. Silakan login kembali.'),
+          ),
+        );
+
+        await ensureLoggedIn(context);
+        return false;
+      }
+
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text("Gagal menambah Proyek: ${error.message}")),
+          SnackBar(content: Text("Gagal menambah Proyek: ${error.formattedMessage()} (${error.statusCode})")),
         );
       return false;
     } finally {
@@ -312,6 +329,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                                 child: const Text('OK'),
                                 onPressed: () {
                                   Navigator.pop(dialogContext);
+                                  Navigator.pop(context);
                                   _formKey.currentState!.reset();
                                 },
                               ),

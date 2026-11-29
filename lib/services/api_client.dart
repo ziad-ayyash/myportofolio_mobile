@@ -14,6 +14,19 @@ class ApiException implements Exception {
 
   @override
   String toString() => 'ApiException($statusCode): $message';
+
+  String formattedMessage() {
+    try {
+      final decoded = jsonDecode(message);
+      if (decoded is Map<String, dynamic>) {
+        return decoded['detail']?.toString() ?? message;
+      }
+
+      return message;
+    } catch (e) {
+      return message;
+    }
+  }
 }
 
 /// HTTP client for the MyPortfolio Django REST Framework backend.

@@ -33,8 +33,6 @@ class Project {
 
   final String maintenanceStatus;
   final String developmentStatus;
-  // Declare final String fields for description, techStack, projectUrl,
-  // and projectImageUrl (annotated with @JsonKey(defaultValue: ''))
 
   Map<String, dynamic> toJson() => _$ProjectToJson(this);
 }

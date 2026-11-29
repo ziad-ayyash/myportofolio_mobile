@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/services/api_client.dart';
+import 'package:provider/provider.dart';
 
 class ExperienceFormPage extends StatefulWidget {
   const ExperienceFormPage({super.key});
@@ -16,6 +21,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   String _category = "internship";
   String _thumbnail = "";
   DateTime? _endedAt;
+
+  bool _submitting = false;
 
   final List<String> _categories = [
     'internship',
@@ -47,6 +54,82 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     setState(() {
       _endedAt = pickedDate;
     });
+  }
+
+  Future<bool> _submit() async {
+    if (_submitting || !_formKey.currentState!.validate()) return false;
+
+    final loggedIn = await ensureLoggedIn(context);
+    if (!loggedIn || !mounted) {
+      return false;
+    }
+
+    setState(() {
+      _submitting = true;
+    });
+
+    try {
+      final authState = context.read<AuthState>();
+      final token = authState.token;
+
+      if (token == null || token.isEmpty) {
+        if (!mounted) return false;
+
+        final loggedIn = await ensureLoggedIn(context);
+        if (!loggedIn || !mounted) return false;
+      }
+
+      final activeToken = context.read<AuthState>().token;
+      if (activeToken == null || activeToken.isEmpty) return false;
+
+      final experience = Experience(
+        title: _title,
+        description: _description,
+        thumbnail: _thumbnail,
+        category: _category,
+        endedAt: _endedAt,
+      );
+
+      await context.read<ApiClient>().createExperience(
+        experience,
+        token: activeToken,
+      );
+
+      if (!mounted) return false;
+    } on ApiException catch (error) {
+
+      // Handle kode status 401
+      if (error.statusCode == 401 && mounted) {
+        await context.read<AuthState>().logout();
+
+        if (!mounted) return false;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sesi berakhir. Silakan login kembali.'),
+          ),
+        );
+
+        await ensureLoggedIn(context);
+        return false;
+      }
+
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              "Gagal menambah Pengalaman: ${error.formattedMessage()} (${error.statusCode})",
+            ),
+          ),
+        );
+      return false;
+    } finally {
+      setState(() {
+        if (mounted) _submitting = false;
+      });
+    }
+    return true;
   }
 
   @override
@@ -159,7 +242,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                     });
                   },
                   validator: (String? value) {
-                    if (!_isValidURL(value)) {
+                    if (value!.isNotEmpty && !_isValidURL(value)) {
                       return "Thumbnail URL is invalid!";
                     }
                     return null;
@@ -195,40 +278,42 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                     style: ButtonStyle(
                       backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AlertDialog(
-                              title: const Text(
-                                'Pengalaman berhasil ditambahkan!',
+                    onPressed: () async {
+                      final success = await _submit();
+
+                      if (!success || !context.mounted) return;
+
+                      showDialog(
+                        context: context,
+                        builder: (dialogContext) {
+                          return AlertDialog(
+                            title: const Text(
+                              'Pengalaman berhasil ditambahkan!',
+                            ),
+                            content: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Experience title: $_title'),
+                                  Text('Description: $_description'),
+                                  Text('Category: $_category'),
+                                  Text('Thumbnail: $_thumbnail'),
+                                  Text('Ended At: $_endedAt'),
+                                ],
                               ),
-                              content: SingleChildScrollView(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text('Experience title: $_title'),
-                                    Text('Description: $_description'),
-                                    Text('Category: $_category'),
-                                    Text('Thumbnail: $_thumbnail'),
-                                    Text('Ended At: $_endedAt'),
-                                  ],
-                                ),
+                            ),
+                            actions: [
+                              TextButton(
+                                child: const Text('OK'),
+                                onPressed: () {
+                                  Navigator.pop(dialogContext);
+                                  Navigator.pop(context);
+                                },
                               ),
-                              actions: [
-                                TextButton(
-                                  child: const Text('OK'),
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                    _resetForm();
-                                  },
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      }
+                            ],
+                          );
+                        },
+                      );
                     },
                     child: const Text(
                       "Save",

@@ -27,8 +27,6 @@ class Experience {
   final String thumbnail;
 
   final DateTime? endedAt;
-  // Declare final String fields for description, techStack, projectUrl,
-  // and projectImageUrl (annotated with @JsonKey(defaultValue: ''))
 
   Map<String, dynamic> toJson() => _$ExperienceToJson(this);
 }
