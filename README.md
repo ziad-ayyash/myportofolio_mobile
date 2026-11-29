@@ -4,6 +4,43 @@ NPM : 2506594364
 
 Kelas : PBP C
 
+[![CI](https://github.com/ziad-ayyash/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/ziad-ayyash/myportofolio_mobile/actions/workflows/main.yaml)
+
+---
+## Backend & Deployement
+
+- Django Backend Repository: https://github.com/ziad-ayyash/myportofolio/
+- PWS: https://muhammad-ziad51-myportofolio.pws.cs.ui.ac.id/
+
+---
+## Setup Instructions
+
+Ensure a compatible Flutter SDK is installed on your device.
+
+1. Clone the repository, then navigate to its directory.
+   ```sh
+   git clone https://github.com/ziad-ayyash/myportofolio_mobile.git
+   cd myportofolio_mobile
+   ```
+
+2. Install dependencies
+   ```sh
+   flutter pub get
+   ```
+
+3. Generate serialization files
+   ```sh
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+4. Start the application with `API_BASE_URL` set to the backend URL.
+   ```sh
+   flutter run --dart-define=API_BASE_URL=https://muhammad-ziad51-myportofolio.pws.cs.ui.ac.id
+   ```
+
+5. Alternatively, build a new APK release
+   ```sh
+   flutter build apk --dart-define=API_BASE_URL=https://muhammad-ziad51-myportofolio.pws.cs.ui.ac.id
+   ```
 ---
 
 ## Tugas 9
